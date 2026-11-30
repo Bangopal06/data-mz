@@ -179,52 +179,52 @@ function exportExcelWithMetodeSummary(data, name, sheetName='Data', metodeMap={}
 
   const stTitle = mkStyle({
     font:  { name:'Calibri', sz:14, bold:true, color:{rgb:'FFFFFF'} },
-    fill:  { fgColor:{rgb:'1A7340'} },
+    fill:  { patternType:'solid', fgColor:{rgb:'1A7340'} },
     alignment: { horizontal:'center', vertical:'center', wrapText:false },
     border: { bottom:{style:'medium', color:{rgb:'0F4F28'}} }
   });
   const stSub = mkStyle({
     font:  { name:'Calibri', sz:10, italic:true, color:{rgb:'555555'} },
-    fill:  { fgColor:{rgb:'E8F5E9'} },
+    fill:  { patternType:'solid', fgColor:{rgb:'E8F5E9'} },
     alignment: { horizontal:'center' }
   });
   const stHeader = mkStyle({
     font:  { name:'Calibri', sz:11, bold:true, color:{rgb:'FFFFFF'} },
-    fill:  { fgColor:{rgb:'1A7340'} },
+    fill:  { patternType:'solid', fgColor:{rgb:'1A7340'} },
     alignment: { horizontal:'center', vertical:'center', wrapText:true },
     border: { top:{style:'thin',color:{rgb:'0F4F28'}}, bottom:{style:'thin',color:{rgb:'0F4F28'}}, left:{style:'thin',color:{rgb:'0F4F28'}}, right:{style:'thin',color:{rgb:'0F4F28'}} }
   });
   const stDataEven = mkStyle({
     font:  { name:'Calibri', sz:10 },
-    fill:  { fgColor:{rgb:'FFFFFF'} },
-    border: { bottom:{style:'hair',color:{rgb:'D0E8D8'}}, right:{style:'hair',color:{rgb:'D0E8D8'}} },
+    fill:  { patternType:'solid', fgColor:{rgb:'FFFFFF'} },
+    border: { bottom:{style:'hair',color:{rgb:'D0E8D8'}}, right:{style:'hair',color:{rgb:'D0E8D8'}}, left:{style:'hair',color:{rgb:'D0E8D8'}}, top:{style:'hair',color:{rgb:'D0E8D8'}} },
     alignment: { vertical:'center', wrapText:false }
   });
   const stDataOdd = mkStyle({
     font:  { name:'Calibri', sz:10 },
-    fill:  { fgColor:{rgb:'F2F9F5'} },
-    border: { bottom:{style:'hair',color:{rgb:'D0E8D8'}}, right:{style:'hair',color:{rgb:'D0E8D8'}} },
+    fill:  { patternType:'solid', fgColor:{rgb:'F2F9F5'} },
+    border: { bottom:{style:'hair',color:{rgb:'D0E8D8'}}, right:{style:'hair',color:{rgb:'D0E8D8'}}, left:{style:'hair',color:{rgb:'D0E8D8'}}, top:{style:'hair',color:{rgb:'D0E8D8'}} },
     alignment: { vertical:'center', wrapText:false }
   });
-  const stNumEven = mkStyle({ ...stDataEven, alignment:{...stDataEven.alignment, horizontal:'right'} });
-  const stNumOdd  = mkStyle({ ...stDataOdd,  alignment:{...stDataOdd.alignment,  horizontal:'right'} });
+  const stNumEven = mkStyle({ ...stDataEven, alignment:{horizontal:'right', vertical:'center', wrapText:false} });
+  const stNumOdd  = mkStyle({ ...stDataOdd,  alignment:{horizontal:'right', vertical:'center', wrapText:false} });
   const stTotal = mkStyle({
     font:  { name:'Calibri', sz:10, bold:true, color:{rgb:'FFFFFF'} },
-    fill:  { fgColor:{rgb:'2C3E50'} },
-    border: { top:{style:'medium',color:{rgb:'FFFFFF'}} },
-    alignment: { vertical:'center' }
+    fill:  { patternType:'solid', fgColor:{rgb:'2C3E50'} },
+    border: { top:{style:'medium',color:{rgb:'FFFFFF'}}, bottom:{style:'medium',color:{rgb:'FFFFFF'}}, left:{style:'thin',color:{rgb:'FFFFFF'}}, right:{style:'thin',color:{rgb:'FFFFFF'}} },
+    alignment: { vertical:'center', wrapText:false }
   });
-  const stTotalNum = mkStyle({ ...stTotal, alignment:{...stTotal.alignment, horizontal:'right'} });
+  const stTotalNum = mkStyle({ ...stTotal, alignment:{horizontal:'right', vertical:'center', wrapText:false} });
   const stMHead = mkStyle({
     font:  { name:'Calibri', sz:11, bold:true, color:{rgb:'FFFFFF'} },
-    fill:  { fgColor:{rgb:'1A4F7A'} },
+    fill:  { patternType:'solid', fgColor:{rgb:'1A4F7A'} },
     alignment: { horizontal:'center', vertical:'center' }
   });
-  const stMTh = mkStyle({ ...stHeader, fill:{fgColor:{rgb:'1A4F7A'}} });
-  const stMEven = mkStyle({ ...stDataEven, fill:{fgColor:{rgb:'F0F7FF'}} });
-  const stMOdd  = mkStyle({ ...stDataOdd,  fill:{fgColor:{rgb:'E8F4FD'}} });
-  const stMTotal = mkStyle({ ...stTotal, fill:{fgColor:{rgb:'2C3E50'}} });
-  const stMTotalNum = mkStyle({ ...stTotalNum, fill:{fgColor:{rgb:'2C3E50'}} });
+  const stMTh  = mkStyle({ ...stHeader,   fill:{patternType:'solid', fgColor:{rgb:'1A4F7A'}} });
+  const stMEven= mkStyle({ ...stDataEven, fill:{patternType:'solid', fgColor:{rgb:'F0F7FF'}} });
+  const stMOdd = mkStyle({ ...stDataOdd,  fill:{patternType:'solid', fgColor:{rgb:'E8F4FD'}} });
+  const stMTotal   = mkStyle({ ...stTotal,    fill:{patternType:'solid', fgColor:{rgb:'2C3E50'}} });
+  const stMTotalNum= mkStyle({ ...stTotalNum, fill:{patternType:'solid', fgColor:{rgb:'2C3E50'}} });
 
   const mkCell = (v, s) => ({ v, s, t: typeof v === 'number' ? 'n' : 's' });
   const mkNum  = (v, s, fmt='#,##0') => ({ v:+v||0, s, t:'n', z:fmt });
