@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="gambar/logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S3 Ustadz - Admin Mitra Zakat Al-Iman</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="sbOverlay" class="sidebar-overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="brand-icon"><img src="gambar/logo.png" alt="Logo"></div><h2>Mitra Zakat Al-Iman</h2><p>Panel Admin</p></div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Menu Utama</div>
+      <a href="index.html" class="nav-item"><span class="icon">🏠</span> Dashboard</a>
+      <div class="nav-label">Donatur Rutin</div>
+      <a href="donatur-rutin.html" class="nav-item"><span class="icon">💚</span> Donatur Rutin</a>
+      <div class="nav-label">Kotak Infaq</div>
+      <a href="kotak-infaq.html" class="nav-item"><span class="icon">🗃️</span> Kotak Infaq</a>
+      <div class="nav-label">SCS &amp; S3</div>
+      <a href="scs.html" class="nav-item"><span class="icon">🎓</span> SCS - Santri</a>
+      <a href="s3.html" class="nav-item active"><span class="icon">👨‍🏫</span> S3 - Ustadz</a>
+      <div class="nav-label">Isidental</div>
+      <a href="waqaf.html" class="nav-item"><span class="icon">🕌</span> Isidental</a>
+      <div class="nav-label">Laporan</div>
+      <a href="laporan.html" class="nav-item"><span class="icon">📈</span> Lap. Keseluruhan</a>
+      <a href="laporan-donatur.html" class="nav-item"><span class="icon">💚</span> Lap. Donatur Rutin</a>
+      <a href="laporan-kotak.html" class="nav-item"><span class="icon">🗃️</span> Lap. Kotak Infaq</a>
+      <a href="laporan-scs.html" class="nav-item"><span class="icon">🎓</span> Lap. SCS</a>
+      <a href="laporan-s3.html" class="nav-item"><span class="icon">👨‍🏫</span> Lap. S3</a>
+      <a href="laporan-waqaf.html" class="nav-item"><span class="icon">🕌</span> Lap. Isidental</a>
+      <a href="laporan-petugas.html" class="nav-item"><span class="icon">👷</span> Lap. Petugas</a>
+      <div class="nav-label">Pengaturan</div>
+      <a href="petugas.html" class="nav-item"><span class="icon">👷</span> Petugas</a>
+      <a href="siswa.html" class="nav-item"><span class="icon">🎒</span> Data Siswa</a>
+      <a href="direktori.html" class="nav-item"><span class="icon">📂</span> Direktori Data</a>
+      <div class="nav-label">Import/Export</div>
+      <a href="import.html" class="nav-item"><span class="icon">📥</span> Import Data</a>
+    </nav>
+    <div class="sidebar-footer"><div class="avatar">A</div><div class="user-info"><div class="user-name">Administrator</div><div class="user-role">Super Admin</div></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <button class="header-menu" id="menuBtn">☰</button>
+      <div class="header-title">👨‍🏫 S3 - Sedekah Ustadz/Ustadzah</div>
+      <div class="header-right"><span class="header-date" id="headerDate"></span></div>
+    </header>
+
+    <div class="page">
+      <div class="stats" id="s3Stats"></div>
+
+      <div class="card">
+        <div class="card-head" style="padding-bottom:0;border-bottom:none">
+          <div id="s3Tabs" class="tabs" style="border-bottom:1px solid var(--gray-200);margin-bottom:0;flex:1">
+            <button class="tab active" data-target="paneUstadz">👨‍🏫 Data Ustadz/Ustadzah <span class="cnt" id="cntUstadz">0</span></button>
+            <button class="tab" data-target="paneBayarS3">💰 Riwayat Sedekah S3 <span class="cnt" id="cntBayarS3">0</span></button>
+          </div>
+          <div style="padding:12px 0 12px 16px;display:flex;gap:8px">
+            <button class="btn btn-outline btn-sm" onclick="exportS3()">⬇️ Export</button>
+            <button class="btn btn-outline btn-sm" onclick="importUstadz()">⬆️ Import Excel</button>
+            <button class="btn btn-primary btn-sm" id="btnTambahS3">+ Tambah</button>
+          </div>
+        </div>
+
+        <!-- Data Ustadz -->
+        <div id="paneUstadz" class="tab-pane active" style="padding:16px 20px">
+          <div class="filters mb3">
+            <input type="text" id="srUstadz" class="inp" placeholder="🔍 Cari nama / panggilan...">
+            <select id="flStUstadz" class="sel">
+              <option value="">Semua Status</option>
+              <option value="aktif">Aktif</option>
+              <option value="tidak_aktif">Tidak Aktif</option>
+            </select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>No</th><th>Nama</th><th>Panggilan</th><th>Amanah / Jabatan</th><th>No. HP</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="tblUstadz"></tbody>
+            </table>
+          </div>
+          <div class="card-foot" id="pagUstadz"></div>
+        </div>
+
+        <!-- Riwayat Sedekah S3 -->
+        <div id="paneBayarS3" class="tab-pane" style="padding:16px 20px">
+          <div class="filters mb3">
+            <input type="text" id="srBayarS3" class="inp" placeholder="🔍 Cari nama ustadz...">
+            <select id="flBulanBayarS3" class="sel">
+              <option value="">Semua Bulan</option>
+              <option value="01">Januari</option><option value="02">Februari</option>
+              <option value="03">Maret</option><option value="04">April</option>
+              <option value="05">Mei</option><option value="06">Juni</option>
+              <option value="07">Juli</option><option value="08">Agustus</option>
+              <option value="09">September</option><option value="10">Oktober</option>
+              <option value="11">November</option><option value="12">Desember</option>
+            </select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Nama Ustadz/Ustadzah</th><th>Amanah</th><th>Nominal</th><th>Tanggal</th><th>Petugas</th><th>Catatan</th><th>Aksi</th></tr></thead>
+              <tbody id="tblBayarS3"></tbody>
+            </table>
+          </div>
+          <div class="card-foot" id="pagBayarS3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-wrap"></div>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<script src="js/s3.js"></script>
+</body>
+</html>

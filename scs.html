@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/png" href="gambar/logo.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCS - Admin Mitra Zakat Al-Iman</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="sbOverlay" class="sidebar-overlay"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand"><div class="brand-icon"><img src="gambar/logo.png" alt="Logo"></div><h2>Mitra Zakat Al-Iman</h2><p>Panel Admin</p></div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Menu Utama</div>
+      <a href="index.html" class="nav-item"><span class="icon">🏠</span> Dashboard</a>
+      <div class="nav-label">Donatur Rutin</div>
+      <a href="donatur-rutin.html" class="nav-item"><span class="icon">💚</span> Donatur Rutin</a>
+      <div class="nav-label">Kotak Infaq</div>
+      <a href="kotak-infaq.html" class="nav-item"><span class="icon">🗃️</span> Kotak Infaq</a>
+      <div class="nav-label">SCS &amp; S3</div>
+      <a href="scs.html" class="nav-item active"><span class="icon">🎓</span> SCS - Santri</a>
+      <a href="s3.html" class="nav-item"><span class="icon">👨‍🏫</span> S3 - Ustadz</a>
+      <div class="nav-label">Isidental</div>
+      <a href="waqaf.html" class="nav-item"><span class="icon">🕌</span> Isidental</a>
+      <div class="nav-label">Laporan</div>
+      <a href="laporan.html" class="nav-item"><span class="icon">📈</span> Lap. Keseluruhan</a>
+      <a href="laporan-donatur.html" class="nav-item"><span class="icon">💚</span> Lap. Donatur Rutin</a>
+      <a href="laporan-kotak.html" class="nav-item"><span class="icon">🗃️</span> Lap. Kotak Infaq</a>
+      <a href="laporan-scs.html" class="nav-item"><span class="icon">🎓</span> Lap. SCS</a>
+      <a href="laporan-s3.html" class="nav-item"><span class="icon">👨‍🏫</span> Lap. S3</a>
+      <a href="laporan-waqaf.html" class="nav-item"><span class="icon">🕌</span> Lap. Isidental</a>
+      <a href="laporan-petugas.html" class="nav-item"><span class="icon">👷</span> Lap. Petugas</a>
+      <div class="nav-label">Pengaturan</div>
+      <a href="petugas.html" class="nav-item"><span class="icon">👷</span> Petugas</a>
+      <a href="siswa.html" class="nav-item"><span class="icon">🎒</span> Data Siswa</a>
+      <a href="direktori.html" class="nav-item"><span class="icon">📂</span> Direktori Data</a>
+      <div class="nav-label">Import/Export</div>
+      <a href="import.html" class="nav-item"><span class="icon">📥</span> Import Data</a>
+    </nav>
+    <div class="sidebar-footer"><div class="avatar">A</div><div class="user-info"><div class="user-name">Administrator</div><div class="user-role">Super Admin</div></div></div>
+  </aside>
+
+  <div class="main">
+    <header class="header">
+      <button class="header-menu" id="menuBtn">☰</button>
+      <div class="header-title">🎓 SCS - Santri Cinta Sedekah</div>
+      <div class="header-right"><span class="header-date" id="headerDate"></span></div>
+    </header>
+
+    <div class="page">
+      <div class="stats" id="scsStats"></div>
+
+      <div class="card">
+        <div class="card-head" style="padding-bottom:0;border-bottom:none">
+          <div id="scsTabs" class="tabs" style="border-bottom:1px solid var(--gray-200);margin-bottom:0;flex:1">
+            <button class="tab active" data-target="paneSantri">🎓 Data Santri <span class="cnt" id="cntSantri">0</span></button>
+            <button class="tab" data-target="paneBayar">💰 Riwayat Sedekah <span class="cnt" id="cntBayar">0</span></button>
+          </div>
+          <div style="padding:12px 0 12px 16px;display:flex;gap:8px">
+            <button class="btn btn-outline btn-sm" onclick="exportSCS()">⬇️ Export</button>
+            <button class="btn btn-outline btn-sm" onclick="importSantri()">⬆️ Import Excel</button>
+            <button class="btn btn-primary btn-sm" id="btnTambahSCS">+ Tambah</button>
+          </div>
+        </div>
+
+        <!-- Data Santri -->
+        <div id="paneSantri" class="tab-pane active" style="padding:16px 20px">
+          <div class="filters mb3">
+            <input type="text" id="srSantri" class="inp" placeholder="🔍 Cari nama / panggilan...">
+            <select id="flKelas" class="sel"><option value="">Semua Kelas</option></select>
+            <select id="flHalaqoh" class="sel"><option value="">Semua Halaqoh</option></select>
+            <select id="flStSantri" class="sel">
+              <option value="">Semua Status</option>
+              <option value="aktif">Aktif</option>
+              <option value="tidak_aktif">Tidak Aktif</option>
+            </select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>No</th><th>Nama</th><th>Panggilan</th><th>Kelas</th><th>Halaqoh</th><th>Status</th><th>Aksi</th></tr></thead>
+              <tbody id="tblSantri"></tbody>
+            </table>
+          </div>
+          <div class="card-foot" id="pagSantri"></div>
+        </div>
+
+        <!-- Riwayat Sedekah -->
+        <div id="paneBayar" class="tab-pane" style="padding:16px 20px">
+          <div class="filters mb3">
+            <input type="text" id="srBayarSCS" class="inp" placeholder="🔍 Cari nama santri...">
+            <select id="flKelasBayar" class="sel"><option value="">Semua Kelas</option></select>
+            <select id="flBulanBayar" class="sel">
+              <option value="">Semua Bulan</option>
+              <option value="01">Januari</option><option value="02">Februari</option>
+              <option value="03">Maret</option><option value="04">April</option>
+              <option value="05">Mei</option><option value="06">Juni</option>
+              <option value="07">Juli</option><option value="08">Agustus</option>
+              <option value="09">September</option><option value="10">Oktober</option>
+              <option value="11">November</option><option value="12">Desember</option>
+            </select>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>Nama Santri</th><th>Kelas</th><th>Halaqoh</th><th>Nominal</th><th>Tanggal</th><th>Petugas</th><th>Catatan</th><th>Aksi</th></tr></thead>
+              <tbody id="tblBayarSCS"></tbody>
+            </table>
+          </div>
+          <div class="card-foot" id="pagBayarSCS"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="toast-wrap"></div>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabase.js"></script>
+<script src="js/db.js"></script>
+<script src="js/app.js"></script>
+<script src="js/scs.js"></script>
+</body>
+</html>
