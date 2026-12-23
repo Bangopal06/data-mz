@@ -316,7 +316,14 @@ window.exportLapKeseluruhan = function() {
       sumber:'Isidental', nama:d.nama||'-', keterangan:wp.find(w=>w.id===d.program_id)?.nama||'-',
       tanggal:d.tgl_donasi||'', nominal:d.nominal, metode:d.metode||'-', petugas:d.petugas||'-'
     }))
-  ].sort((a,b)=>new Date(b.tanggal)-new Date(a.tanggal));
+  ].sort((a,b) => {
+    // Urutkan: metode dulu (tunai → transfer → qris → lainnya), lalu tanggal terbaru
+    const metodeOrder = { tunai:0, transfer:1, qris:2, cek:3, lainnya:4 };
+    const ma = metodeOrder[(a.metode||'lainnya').toLowerCase()] ?? 4;
+    const mb = metodeOrder[(b.metode||'lainnya').toLowerCase()] ?? 4;
+    if (ma !== mb) return ma - mb;
+    return new Date(b.tanggal) - new Date(a.tanggal);
+  });
 
   if (!rawRows.length) { toast('Tidak ada data','warn'); return; }
 

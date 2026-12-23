@@ -325,7 +325,13 @@ window.exportLaporanPetugas = function() {
     rows.push({ petugas:d.petugas, jenis:'Isidental', nama:d.nama||'-', nominal:d.nominal, tgl:d.tgl_donasi||'', metode:d.metode||'tunai' });
   });
 
-  rows.sort((a,b)=>new Date(b.tgl)-new Date(a.tgl));
+  rows.sort((a,b) => {
+    const ord = { tunai:0, transfer:1, qris:2, cek:3, lainnya:4 };
+    const ma = ord[(a.metode||'tunai').toLowerCase()] ?? 4;
+    const mb = ord[(b.metode||'tunai').toLowerCase()] ?? 4;
+    if (ma !== mb) return ma - mb;
+    return new Date(b.tgl) - new Date(a.tgl);
+  });
   if (!rows.length) { toast('Tidak ada data','warn'); return; }
   const metodeMap = {};
   rows.forEach(r => {

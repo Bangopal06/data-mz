@@ -163,7 +163,13 @@ window.exportLaporanWaqaf = function() {
     program: wp.find(w=>w.id===d.program_id)?.nama||'',
     nominal: d.nominal, tgl_donasi: d.tgl_donasi||'',
     metode_bayar: d.metode||'', status: d.status||'', petugas: d.petugas||''
-  }));
+  })).sort((a,b) => {
+    const ord = { tunai:0, transfer:1, qris:2, cek:3, lainnya:4 };
+    const ma = ord[(a.metode_bayar||'tunai').toLowerCase()] ?? 4;
+    const mb = ord[(b.metode_bayar||'tunai').toLowerCase()] ?? 4;
+    if (ma !== mb) return ma - mb;
+    return new Date(b.tgl_donasi) - new Date(a.tgl_donasi);
+  });
   if (!data.length) { toast('Tidak ada data','warn'); return; }
   const metodeMap = {};
   data.forEach(r => {
